@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { handle } from './app.js'
 
-const port = Number(process.env.PORT || 4190)
+const port = Number(process.env.PORT || 4188)
 createServer(async (req, res) => {
   try {
     const opts = { method:req.method, headers:req.headers }
