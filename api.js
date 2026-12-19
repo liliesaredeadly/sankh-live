@@ -51,7 +51,7 @@ async function classify(prayer, audio, key) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       signal: controller.signal,
-      redirect: 'error',
+      redirect: 'manual',
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'audio/wav', data: audio } }] }],
         generationConfig: {
@@ -66,14 +66,20 @@ async function classify(prayer, audio, key) {
       }),
     })
     if (response.status === 429) return reply({ error: 'rate_limited' }, 429)
+    if (!response.ok) {
+      console.warn('Gemini HTTP status', response.status)
+      return reply({ error: 'upstream_' + response.status }, 502)
+    }
     if (response.ok) {
       const result = await response.json()
       const part = result.candidates?.[0]?.content?.parts?.find(p => !p.thought && typeof p.text === 'string')
       const index = JSON.parse(part.text)?.index
       if (Number.isInteger(index) && index >= -1 && index < prayer.lines.length) return reply({ index })
     }
-  } catch {
+  } catch (error) {
     if (controller.signal.aborted) return reply({ error: 'timeout' }, 504)
+    // Never include the upstream response, request or credentials in diagnostics.
+    return reply({ error: error instanceof SyntaxError ? 'bad_result' : 'connection_failed' }, 502)
   } finally {
     clearTimeout(timer)
   }

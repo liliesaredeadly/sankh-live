@@ -46,14 +46,14 @@ function wavClip(input) {
 }
 
 export class Listener {
-  constructor({onTranscript = noop, onLevel = noop, onState = noop, onError = noop, onLine = noop} = {}) {
-    this.emit = {onTranscript, onLevel, onState, onError, onLine}
+  constructor({onTranscript = noop, onLevel = noop, onState = noop, onError = noop, onLine = noop, onNotice = noop} = {}) {
+    this.emit = {onTranscript, onLevel, onState, onError, onLine, onNotice}
     this.session = null
   }
 
   async start(prayerId, engine = 'browser') {
     if (this.session) this.stop()
-    const s = {prayerId, engine}
+    const s = {prayerId, engine, misses:0}
     this.session = s
     this.emit.onState('starting')
     const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
@@ -215,21 +215,32 @@ export class Listener {
         reader.readAsDataURL(clip)
       })
       if (s !== this.session) return
+      this.emit.onNotice('Listening · Matching audio…')
       const response = await fetch('/api/listen', {
         method:'POST', headers:{'Content-Type':'application/json'}, signal:controller.signal,
         body:JSON.stringify({audio, mimeType:clip.type, prayerId:s.prayerId})
       })
+      if (s !== this.session) return
       if (!response.ok) {
+        if (response.status >= 500 && ++s.misses < 3) {
+          this.emit.onNotice('Missed a clip · Listening for the next line…')
+          return
+        }
         const reason = response.status === 429 ? 'Gemini is busy. Try browser recognition.'
           : response.status === 401 ? 'Sign in to use Gemini or try browser recognition.'
           : 'Gemini is unavailable. Try browser recognition or manual controls.'
         return this.fail(s, reason)
       }
       const {index} = await response.json()
+      s.misses = 0
       if (s === this.session && Number.isInteger(index) && index >= 0 && index <= 3) {
         this.emit.onLine(index)
+      } else if (s === this.session) {
+        this.emit.onNotice('Listening · No clear match yet')
       }
     } catch {
+      if (s !== this.session) return
+      if (++s.misses < 3) return this.emit.onNotice('Connection interrupted · Trying the next clip…')
       this.fail(s, 'Audio could not be matched. Check your connection or try browser recognition.')
     } finally {
       clearTimeout(timer)

@@ -27,7 +27,8 @@ function setup(t, sampleRate) {
     FileReader,
     fetch:(url, options) => new Promise(resolve => requests.push({
       url, signal:options.signal, body:JSON.parse(options.body),
-      reply:index => resolve({ok:true, json:async () => ({index})})
+      reply:index => resolve({ok:true, json:async () => ({index})}),
+      reject:status => resolve({ok:false, status})
     }))
   }
   const restore = []
@@ -54,6 +55,36 @@ function setup(t, sampleRate) {
   }
   return {listener, requests, lines, errors, states, feed, track, processor}
 }
+
+test('one Gemini failure skips a clip, but repeated errors release the microphone', async t => {
+  const {listener, feed, requests, lines, errors, track} = setup(t, 16000)
+  await listener.start('vakratunda', 'gemini')
+  await feed(.25)
+  requests[0].reject(502)
+  await tick()
+  await feed(.2)
+  requests[1].reply(1)
+  await tick()
+  assert.deepEqual(lines, [1])
+  for (let i = 2; i <= 4; i++) {
+    assert.deepEqual(errors, [])
+    await feed(.2)
+    requests[i].reject(504)
+    await tick()
+  }
+  assert.equal(errors.length, 1)
+  assert.equal(track.stopped, true)
+})
+
+test('quota errors release the microphone immediately', async t => {
+  const {listener, feed, requests, errors, track} = setup(t, 16000)
+  await listener.start('vakratunda', 'gemini')
+  await feed(.23)
+  requests[0].reject(429)
+  await tick()
+  assert.match(errors[0], /busy/)
+  assert.equal(track.stopped, true)
+})
 
 for (const sampleRate of [16000, 44100, 48000]) {
   test('PCM WAV from ' + sampleRate + ' Hz, ignoring silence', async t => {

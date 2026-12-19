@@ -147,6 +147,7 @@ function didMatch(index) {
 }
 const listener = new Listener({
   onLine: didMatch,
+  onNotice(message) { notice(message, 3200) },
   onTranscript(text) {
     const match = matchLine(text, prayer.lines, lastMatch)
     if (match.index >= 0) didMatch(match.index)
