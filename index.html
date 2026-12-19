@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SANKH Live · Sanskrit subtitles</title>
+  <meta name="description" content="Follow a Sanskrit chant line by line with Bengali and Hindi meanings.">
+  <meta name="theme-color" content="#181320">
+  <link rel="icon" href="/conch.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="8.2" y="2" width="7.6" height="13.3" rx="3.8"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 2c-1 .8-1.6 1.2-1.6 2.2m0 3.3v.1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7"/><path d="m16 16 5 5"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="/conch.svg" width="41" height="41" alt="">SANKH <span>Live</span></div>
+    <nav>
+      <button id="help"><svg><use href="#info"/></svg><span>How to use</span></button>
+      <button id="screen" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="console" aria-label="Choose a shloka and listen">
+      <div class="picker">
+        <label class="small" for="query">Choose a shloka</label>
+        <div class="field">
+          <svg><use href="#search"/></svg>
+          <input id="query" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="options" placeholder="Type a shloka name" maxlength="80">
+          <button id="dropdown" aria-label="Show all shlokas"><svg><use href="#down"/></svg></button>
+        </div>
+        <div id="options" role="listbox" aria-label="Shlokas" hidden></div>
+      </div>
+      <div class="action">
+        <div class="rosette">
+          <svg viewBox="-160 -160 320 320" class="ornament" aria-hidden="true"></svg>
+          <button id="listen" aria-label="Start listening"><svg><use href="#mic"/></svg></button>
+        </div>
+        <div class="micLabel">
+          <button id="actionName">Start listening</button>
+          <div id="status" role="status">Ready when you are</div>
+        </div>
+        <button id="finish" aria-label="Stop listening" title="Stop listening" hidden><svg><use href="#stop"/></svg></button>
+      </div>
+      <div class="engine">
+        <div class="modes" role="group" aria-label="Recognition engine">
+          <button id="gemini" aria-pressed="false" disabled>Gemini AI</button>
+          <button id="browser" aria-pressed="true">Browser</button>
+        </div>
+        <p id="privacy">Your browser’s speech service processes audio.</p>
+      </div>
+    </section>
+    <section class="reader" aria-label="Line by line translation">
+      <div class="readerHead">
+        <span id="counter" class="small"></span>
+        <div id="segments" aria-hidden="true"></div>
+        <button id="all"><svg><use href="#list"/></svg>All lines</button>
+      </div>
+      <article id="cue" aria-live="polite" aria-atomic="true">
+        <div class="original">
+          <h1 id="sanskrit" lang="sa"></h1>
+          <p id="pronunciation" lang="sa-Latn"></p>
+        </div>
+        <div class="rule" aria-hidden="true"><span>✦</span></div>
+        <div class="translation">
+          <h2 class="small">Bengali</h2>
+          <p id="bengali" lang="bn"></p>
+        </div>
+        <div class="translation">
+          <h2 class="small">Hindi</h2>
+          <p id="hindi" lang="hi"></p>
+        </div>
+      </article>
+      <div class="readerFoot">
+        <button id="back" aria-label="Previous line" title="Previous line (←)"><svg><use href="#next"/></svg></button>
+        <div id="origin">Preview</div>
+        <button id="forward" aria-label="Next line" title="Next line (→)"><svg><use href="#next"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a id="source" href="#" target="_blank" rel="noopener noreferrer">Sanskrit source ↗</a>
+    <span>Use <kbd>←</kbd> <kbd>→</kbd> to change lines</span>
+  </footer>
+  <dialog id="dialog" aria-labelledby="heading">
+    <div class="dialogHead"><h2 id="heading"></h2><button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <div id="guide">
+      <ol>
+        <li>Search for a shloka in English, Bengali or Hindi. Choose one of the three available prayers.</li>
+        <li>Tap the microphone, allow access and chant one line at a time. Pause briefly between lines.</li>
+        <li>Follow the highlighted line in <b>All lines</b> or read each meaning here. Use the arrows if a line is missed.</li>
+      </ol>
+      <p>Gemini matches short audio clips every few seconds. Browser mode matches speech transcripts. Both use the selected prayer’s prepared translations. Unclear audio may leave the last line on screen.</p>
+      <p>Only start the mic with permission from people nearby. Audio goes to the selected speech service. SANKH does not save recordings. Pause or stop to release the mic.</p>
+    </div>
+    <div id="fullText"></div>
+  </dialog>
+</body>
+</html>
