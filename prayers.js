@@ -1,0 +1,118 @@
+// Each cue follows a short stretch of chant. Only aliases include approximate
+// speech recognition spellings. The displayed Sanskrit follows the linked text.
+export const prayers = [
+  {
+    id: 'vakratunda',
+    title: 'Vakratunda Mahakaya',
+    deity: 'Ganesha',
+    source: 'https://cdnbbsr.s3waas.gov.in/s3kv019eb756948ae5ff805467c45630d7/uploads/2025/02/2025022687.pdf#page=81',
+    sourceName: 'KV AFS Kumbhirgram · Indradhanush, p. 81',
+    aliases: ['Vakratund Mahakay', 'Vakra Tunda', 'Bakratunda Mahakaya', 'Ganesh Mantra', 'Ganesha Shloka', 'Ganpati', 'Ganapati', 'वक्रतुण्ड महाकाय', 'वक्रतुंड महाकाय', 'गणेश मंत्र', 'गणपति', 'বক্রতুণ্ড মহাকায়', 'বক্রতুন্ড মহাকায়', 'গণেশ মন্ত্র', 'গণপতি'],
+    lines: [
+      {
+        sa: 'वक्रतुण्ड महाकाय',
+        roman: 'Vakratunda Mahakaya',
+        bn: 'হে গণেশ, তোমার শুঁড় বাঁকানো, দেহ বিশাল।',
+        hi: 'हे गणेश, आपकी सूँड़ घुमावदार है और शरीर विशाल है।',
+        aliases: ['वक्रतुंड महाकाय', 'वक्र तुंड महा काय', 'बक्रतुंड महाकाय', 'বক্রতুণ্ড মহাকায়', 'বক্রতুন্ড মহাকায়', 'vakratund mahakay', 'vakra tunda maha kaya', 'bakratundo mahakayo'],
+      },
+      {
+        sa: 'सूर्यकोटि समप्रभ ।',
+        roman: 'Surya Koti Samaprabha',
+        bn: 'তোমার তেজ কোটি সূর্যের মতো।',
+        hi: 'आपका तेज़ करोड़ सूर्यों के समान है।',
+        aliases: ['सूर्य कोटि समप्रभ', 'सूर्य कोटी सम प्रभा', 'सूर्यकोटि समप्रभा', 'সূর্যকোটি সমপ্রভ', 'সূর্য কোটি সমপ্রভা', 'suryakoti samaprabh', 'surya koti sama prabha', 'surjo koti somoprobho'],
+      },
+      {
+        sa: 'निर्विघ्नं कुरु मे देव',
+        roman: 'Nirvighnam Kuru Me Deva',
+        bn: 'হে দেব, তুমি সব বাধা দূর করো,',
+        hi: 'हे देव, मेरी सभी बाधाएँ दूर कीजिए,',
+        aliases: ['निर्विघ्नम कुरु मे देव', 'निर्विघनं कुरु में देव', 'निर्विघ्नं कुरु में देवा', 'अविघ्नं कुरु मे देव', 'নির্বিঘ্নং কুরু মে দেব', 'নির্বিঘ্নম কুরু মে দেব', 'nirvighnam kuru me dev', 'nirvighnam kuru meh deva', 'nirbighnom kuru me deb', 'avighnam kuru me deva'],
+      },
+      {
+        sa: 'सर्वकार्येषु सर्वदा ॥',
+        roman: 'Sarva Karyeshu Sarvada',
+        bn: 'আমার প্রতিটি কাজে, সব সময়।',
+        hi: 'मेरे हर काम में, हर बार।',
+        aliases: ['सर्व कार्येषु सर्वदा', 'सर्व कार्येशु सर्वदा', 'सर्व कार्येषु सर्व दा', 'সর্বকার্যেষু সর্বদা', 'সর্ব কার্যেষু সর্বদা', 'sarvakaryeshu sarvada', 'sarva karyesu sarvada', 'sorbo karjeshu sorboda'],
+      },
+    ],
+  },
+  {
+    id: 'gayatri',
+    title: 'Gayatri Mantra',
+    deity: 'Savitr',
+    source: 'https://www.greenmesg.org/stotras/gayatri/gayatri_mantra.php',
+    sourceName: 'Green Message · Gayatri Mantra',
+    aliases: ['Gayathri', 'Gayatri', 'Gayathri Mantram', 'Gaytri', 'Savitri Mantra', 'Om Bhur Bhuva Swaha', 'गायत्री मंत्र', 'गायत्री मन्त्र', 'गायत्री', 'ॐ भूर्भुवः स्वः', 'গায়ত্রী মন্ত্র', 'গায়ত্রী', 'ওঁ ভূর্ভুবঃ স্বঃ'],
+    lines: [
+      {
+        sa: 'ॐ भूर्भुवः स्वः',
+        roman: 'Om Bhur Bhuvah Svah',
+        bn: 'ওঁ। পৃথিবী, অন্তরীক্ষ ও স্বর্গ।',
+        hi: 'ॐ। पृथ्वी, अंतरिक्ष और स्वर्ग।',
+        aliases: ['ओम भूर भुवः स्वः', 'ओम भूर भुवा स्वाहा', 'ओम भूर्भुव स्वः', 'भूर भुव स्वः', 'ওঁ ভূর্ভুবঃ স্বঃ', 'ওম ভূর ভুব স্বাহা', 'ভূর ভুবঃ স্বঃ', 'om bhur bhuva swaha', 'om bhur bhuvah swah', 'bhur bhuvah svah', 'om bhoor bhuva swa'],
+      },
+      {
+        sa: 'तत्सवितुर्वरेण्यं',
+        roman: 'Tat Savitur Varenyam',
+        bn: 'সূর্যদেব সবিতার সেই বরণীয় আলো,',
+        hi: 'सूर्यदेव सविता का वह पूजनीय प्रकाश,',
+        aliases: ['तत सवितुर वरेण्यम', 'तत्सवितुर्वरेण्यम्', 'तत सवितुर वरेण्यम्', 'तत सवितुर वरेन्यम', 'তৎ সবিতুর্বরেণ্যং', 'তৎসবিতুর্বরেণ্যম্', 'তৎ সবিতুর বরেণ্যম', 'tat savitur varenyam', 'tatsaviturvarenyam', 'tat savitur vareniam', 'tot shobitur borenyom'],
+      },
+      {
+        sa: 'भर्गो देवस्य धीमहि',
+        roman: 'Bhargo Devasya Dhimahi',
+        bn: 'সেই পবিত্র জ্যোতির ধ্যান করি আমরা।',
+        hi: 'उस दिव्य तेज़ का हम ध्यान करते हैं।',
+        aliases: ['भर्गो देवस्य धीमही', 'भर्गो देवस्य धिमहि', 'भरगो देवस्य धीमहि', 'ভর্গো দেবস্য ধীমহি', 'ভর্গো দেবস্য ধিমহি', 'bhargo devasya dheemahi', 'bhargo devasya dhimahi', 'bhorgo debossho dhimohi'],
+      },
+      {
+        sa: 'धियो यो नः प्रचोदयात् ॥',
+        roman: 'Dhiyo Yo Nah Prachodayat',
+        bn: 'তিনি যেন আমাদের বুদ্ধিকে সঠিক পথে চালিত করেন।',
+        hi: 'वे हमारी बुद्धि को सही दिशा दें।',
+        aliases: ['धियो यो न प्रचोदयात', 'धियो यो नः प्रचोदयात', 'धियो यो नहा प्रचोदयात', 'धियो यो न प्रचोदयात्', 'ধিয়ো যো নঃ প্রচোদয়াৎ', 'ধিয়ো যো ন প্রচোদয়াত', 'dhiyo yo na prachodayat', 'dhiyo yonah prachodayat', 'dhiyo yo naha prachodayat', 'dhiyo jo no prochodayat'],
+      },
+    ],
+  },
+  {
+    id: 'mahamrityunjaya',
+    title: 'Mahamrityunjaya Mantra',
+    deity: 'Shiva',
+    source: 'https://www.drikpanchang.com/vedic-mantra/gods/lord-shiva/mantra/maha-mrityunjaya-mantra.html?lang=en',
+    sourceName: 'Drik Panchang · Maha Mrityunjaya Mantra',
+    aliases: ['Maha Mrityunjaya Mantra', 'Mahamrityunjay', 'Maha Mrityunjay', 'Maha Mrityunjoy', 'Mahamrutyunjaya', 'Tryambakam', 'Shiva Mantra', 'Shiv Mantra', 'महामृत्युञ्जय मन्त्र', 'महामृत्युंजय मंत्र', 'महा मृत्युंजय', 'शिव मंत्र', 'মহামৃত্যুঞ্জয় মন্ত্র', 'মহা মৃত্যুঞ্জয়', 'শিব মন্ত্র'],
+    lines: [
+      {
+        sa: 'ॐ त्र्यम्बकं यजामहे',
+        roman: 'Om Tryambakam Yajamahe',
+        bn: 'ওঁ। আমরা ত্রিনয়ন শিবের আরাধনা করি।',
+        hi: 'ॐ। हम तीन नेत्रों वाले शिव की उपासना करते हैं।',
+        aliases: ['ओम त्र्यंबकं यजामहे', 'ओम त्रियम्बकम यजामहे', 'त्र्यंबकम यजामहे', 'त्रयंबकं यजामहे', 'ওঁ ত্র্যম্বকং যজামহে', 'ওম ত্রিয়ম্বকম যজামহে', 'ত্র্যম্বকং যজামহে', 'tryambakam yajamahe', 'om triyambakam yajamahe', 'om trayambakam yajamahe', 'om trombokom jojamohe'],
+      },
+      {
+        sa: 'सुगन्धिं पुष्टिवर्धनम् ।',
+        roman: 'Sugandhim Pushtivardhanam',
+        bn: 'তিনি সুগন্ধ ছড়ান, সকলকে পুষ্টি দেন।',
+        hi: 'वे सुगंध फैलाते हैं और सबका पोषण करते हैं।',
+        aliases: ['सुगंधिं पुष्टिवर्धनम्', 'सुगंधिम पुष्टि वर्धनम', 'सुगंधि पुष्टिवर्धनम', 'সুগন্ধিং পুষ্টিবর্ধনম্', 'সুগন্ধিম পুষ্টি বর্ধনম', 'sugandhim pushti vardhanam', 'sugandhim pushtivardhanam', 'sugandhi pushtivardhanam', 'sugondhim pushtibordhonom'],
+      },
+      {
+        sa: 'उर्वारुकमिव बन्धनान्',
+        roman: 'Urvarukamiva Bandhanan',
+        bn: 'পাকা শসা যেমন লতা থেকে আলগা হয়ে যায়,',
+        hi: 'जैसे पका हुआ खीरा बेल से अलग हो जाता है,',
+        aliases: ['उर्वारुकमिव बंधनान', 'उर्वारुकम इव बंधनान', 'उर्वारुकमिव बन्धनात्', 'उर्वारुकमिव बंधनात', 'উর্বারুকমিব বন্ধনান্', 'উর্বারুকমিব বন্ধনাত্', 'urvarukam iva bandhanan', 'urvarukamiva bandhanat', 'urvaarukamiva bandhanaan', 'urbarukamibo bondhonan'],
+      },
+      {
+        sa: 'मृत्योर्मुक्षीय मामृतात् ॥',
+        roman: 'Mrityor Mukshiya Maamritat',
+        bn: 'তেমনই আমি যেন মৃত্যুর বন্ধন থেকে মুক্তি পাই, অমৃত থেকে যেন বিচ্ছিন্ন না হই।',
+        hi: 'वैसे ही मुझे मृत्यु के बंधन से मुक्ति मिले और अमृत से मेरा नाता बना रहे।',
+        aliases: ['मृत्योर मुक्षीय मामृतात', 'मृत्यु मुक्षीय मामृतात', 'मृत्योर मुक्षिय मा मृतात', 'मृत्योर्मुक्षीय मा अमृतात्', 'মৃত্যোর্মুক্ষীয় মামৃতাৎ', 'মৃত্যোর মুক্ষীয় মামৃতাত', 'mrityor mukshiya mamritat', 'mrityormukshiya mamritat', 'mrityor mukshiya ma amritat', 'mrittor mukshiyo mamritat'],
+      },
+    ],
+  },
+]
